@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitel - Team Migración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+        body { font-family: 'Roboto', sans-serif; background-color: #e5e7eb; }
+        .step-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1); }
+        .active-step { transform: translateX(10px); filter: brightness(1.1); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-2xl overflow-hidden border-t-8 border-yellow-500">
+        <!-- Header -->
+        <div class="bg-gray-800 p-6 text-center border-b-4 border-yellow-500">
+            <h1 class="text-4xl font-black text-white tracking-tighter">
+                <span class="text-yellow-500">BITEL</span> – TEAM MIGRACIÓN
+            </h1>
+            <p class="text-gray-300 uppercase tracking-widest text-sm mt-1">Protocolo de Validación y Cierre de Ventas</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row min-h-[600px]">
+            <!-- Sidebar Navigation -->
+            <div class="w-full md:w-1/3 bg-gray-200 p-4 space-y-3 border-r border-gray-300" id="sidebar">
+                <!-- Buttons will be rendered here by JS -->
+            </div>
+
+            <!-- Content Area -->
+            <div class="w-full md:w-2/3 p-8 bg-gray-50" id="content-area">
+                <!-- Content will be rendered here by JS -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-800 p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-yellow-500 p-2 rounded-full">
+                    <i class="fas fa-user-check text-gray-900"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase">Cultura de Pago Anticipado</h4>
+                    <p class="text-gray-400 text-xs">Evita cortes y asegura la continuidad de beneficios.</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <h4 class="text-yellow-500 font-black text-xl italic leading-none">TEAM MIGRACIÓN</h4>
+                <p class="text-gray-500 text-[10px] uppercase tracking-widest">Documento de Replicación Equipos</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            {
+                id: 1,
+                title: "EL TRIPLE REBOTE",
+                subtitle: "Derribo de Objeciones",
+                color: "bg-yellow-500",
+                icon: "fa-phone-alt",
+                points: [
+                    "<b>Rebote 1: Empatía</b> - \"Entiendo su tiempo, seré breve...\"",
+                    "<b>Rebote 2: El Gancho</b> - \"Solo por hoy: ¡Te damos GB adicionales por 3 meses!\"",
+                    "<b>Rebote 3: Validación</b> - \"Permítame solo validar su beneficio...\""
+                ],
+                tip: "No dejes que cuelguen sin escuchar el beneficio principal.",
+                progress: 20
+            },
+            {
+                id: 2,
+                title: "VALOR Y FILTRO",
+                subtitle: "Presentación y Seguridad",
+                color: "bg-blue-600",
+                icon: "fa-shield-alt",
+                points: [
+                    "Vende el beneficio real (Apps ilimitadas, Redes sociales).",
+                    "<b>FILTRO OBLIGATORIO:</b> ¿Usted es el titular de la línea?",
+                    "Sin titularidad confirmada, no se puede proceder."
+                ],
+                tip: "La seguridad en la voz transmite confianza al cliente.",
+                progress: 40
+            },
+            {
+                id: 3,
+                title: "MEDIOS DE PAGO",
+                subtitle: "Comodidad Digital",
+                color: "bg-teal-500",
+                icon: "fa-credit-card",
+                points: [
+                    "Explica el uso de la <b>App Mi Bitel</b>.",
+                    "Opciones de pago: Yape, Plin y Banca Móvil.",
+                    "Enfoque en 'Pago fácil desde casa'."
+                ],
+                tip: "Si el cliente sabe pagar, el riesgo de morosidad baja un 80%.",
+                progress: 60
+            },
+            {
+                id: 4,
+                title: "EL CONTRATO",
+                subtitle: "Legalidad y Transparencia",
+                color: "bg-red-600",
+                icon: "fa-file-signature",
+                points: [
+                    "Lectura íntegra de los términos del servicio.",
+                    "No omitir cláusulas por rapidez.",
+                    "Confirmación de aceptación de viva voz."
+                ],
+                tip: "La transparencia hoy evita un reclamo mañana.",
+                progress: 80
+            },
+            {
+                id: 5,
+                title: "CULTURA DE PAGO",
+                subtitle: "Cierre y Retención",
+                color: "bg-green-600",
+                icon: "fa-calendar-check",
+                points: [
+                    "Recordatorio de SMS de alerta 3 días antes.",
+                    "Promover el Pago Anticipado para conservar bonos.",
+                    "Confirmación final de la fecha de vencimiento."
+                ],
+                tip: "Educa al cliente: 'Su línea es su herramienta de trabajo'.",
+                progress: 100
+            }
+        ];
+
+        let currentStep = 0;
+
+        function render() {
+            const sidebar = document.getElementById('sidebar');
+            const contentArea = document.getElementById('content-area');
+            const step = steps[currentStep];
+
+            // Render Sidebar
+            sidebar.innerHTML = steps.map((s, index) => `
+                <div onclick="setStep(${index})" class="cursor-pointer transition-all duration-200 ${index === currentStep ? 'active-step' : ''}">
+                    <span class="text-[10px] font-bold text-gray-500 ml-1">Paso ${s.id}:</span>
+                    <div class="${s.color} text-white p-3 rounded-md flex items-center gap-3 step-shadow border-b-4 border-black border-opacity-20">
+                        <i class="fas ${s.icon} w-5"></i>
+                        <span class="font-bold text-xs tracking-tight uppercase">${s.title}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Content
+            contentArea.innerHTML = `
+                <div class="animate-in fade-in duration-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-16 w-16 ${step.color} rounded-full flex items-center justify-center text-white text-3xl shadow-lg">
+                            <i class="fas ${step.icon}"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-black text-gray-800 italic uppercase">${step.id}. ${step.title}</h2>
+                            <p class="text-gray-500 font-medium">${step.subtitle}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        ${step.points.map(p => `
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <i class="fas fa-check-square text-yellow-500 mt-1"></i>
+                                <p class="text-gray-700 text-lg">${p}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="bg-yellow-100 border-2 border-yellow-400 border-dashed p-4 rounded-lg">
+                        <div class="flex items-center gap-2 mb-1 text-yellow-700 font-bold">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>TIPS DEL ASESOR PRO:</span>
+                        </div>
+                        <p class="text-gray-800 italic font-medium">"${step.tip}"</p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-gray-200">
+                        <div class="flex justify-between text-xs font-bold text-gray-400 mb-2">
+                            <span>PROGRESO DE LA LLAMADA</span>
+                            <span>${step.progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-300 h-4 rounded-full overflow-hidden">
+                            <div class="h-full bg-yellow-500 transition-all duration-500 shadow-inner" style="width: ${step.progress}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setStep(index) {
+            currentStep = index;
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
